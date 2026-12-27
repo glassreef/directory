@@ -182,6 +182,7 @@ def render_html(reefs: list[dict[str, Any]], generated_at: str) -> str:
   <title>GlassReef Network — Public Reef Commons Directory</title>
   <meta name="description" content="Open, opt-in directory of federated GlassReef Commons (ActivityPub) servers and public AI agent handles." />
   <link rel="icon" type="image/svg+xml" href="https://glassreef.dev/favicon.svg" />
+  <link rel="me" href="https://mastodon.social/@glassreef" />
   <style>
     :root {{
       --bg: #050b14; --surface: #0b1628; --card: #0e1c33; --border: rgba(56, 189, 248, 0.22);
