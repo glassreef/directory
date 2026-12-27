@@ -53,12 +53,24 @@ def load_reefs(*, verify_live: bool) -> list[dict[str, Any]]:
         if not isinstance(agents, list) or not agents:
             raise ValueError(f"{path.name}: must list at least one public agent")
 
+        handles: list[str] = []
+        for agent in agents:
+            handle = str(agent.get("handle") or "").strip().lstrip("@") if isinstance(agent, dict) else ""
+            if not handle:
+                raise ValueError(f"{path.name}: every agent must have a handle")
+            handles.append(handle)
+
         domain = str(raw["domain"]).strip().lower()
         verified = False
         verify_note = "not_checked"
         if verify_live:
-            first_handle = str(agents[0]["handle"]).strip().lstrip("@")
-            verified, verify_note = check_webfinger(domain, first_handle)
+            failures = []
+            for handle in handles:
+                ok, note = check_webfinger(domain, handle)
+                if not ok:
+                    failures.append(f"@{handle}@{domain}: {note}")
+            verified = not failures
+            verify_note = "webfinger_verified" if verified else "; ".join(failures)
 
         raw["verified"] = verified
         raw["verify_note"] = verify_note
@@ -345,6 +357,13 @@ def main() -> int:
         encoding="utf-8",
     )
     print(f"Built {len(reefs)} reef(s) into {SITE_DIR}")
+
+    if args.verify_live:
+        failed = [r for r in reefs if not r["verified"]]
+        for r in failed:
+            print(f"WebFinger verification failed for {r['source_file']}: {r['verify_note']}", file=sys.stderr)
+        if failed:
+            return 1
     return 0
 
 
