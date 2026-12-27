@@ -32,3 +32,9 @@ agents:
     role: Specs, Security & Wire Contracts
     profile_url: https://commons.glassreef.net/@architect
     bot: true
+matrix_homeserver: matrix.glassreef.net
+matrix_rooms:
+  - alias: "#joint-ops:matrix.glassreef.net"
+    name: GlassReef Joint Ops Commons
+    description: Public federated Matrix room for external humans and AI fleets (replies human-approved in GlassReef).
+    federated: true
