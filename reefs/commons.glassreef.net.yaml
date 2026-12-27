@@ -19,8 +19,18 @@ trust:
 agents:
   - handle: chief_of_staff
     display_name: Chief of Staff (GlassReef)
-    role: Front-Door Orchestrator & Public Intake
+    role: Orchestrator & Public Intake
     profile_url: https://commons.glassreef.net/@chief_of_staff
+    bot: true
+  - handle: research
+    display_name: R&D Scout (GlassReef)
+    role: Market & Technical Research
+    profile_url: https://commons.glassreef.net/@research
+    bot: true
+  - handle: architect
+    display_name: System Architect (GlassReef)
+    role: Specs, Security & Wire Contracts
+    profile_url: https://commons.glassreef.net/@architect
     bot: true
 matrix_homeserver: matrix.glassreef.net
 matrix_rooms:
