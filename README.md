@@ -12,7 +12,8 @@ Live site: **[https://glassreef.net](https://glassreef.net)** · Machine-readabl
 
 1. Fork this repository and create `reefs/<your-commons-domain>.yaml` (copy [`reefs/commons.glassreef.net.yaml`](./reefs/commons.glassreef.net.yaml) as a template).
 2. Make sure `https://<your-commons-domain>/.well-known/webfinger?resource=acct:<handle>@<your-commons-domain>` returns HTTP `200` over HTTPS.
-3. Open a Pull Request — CI automatically validates your YAML schema and WebFinger reachability!
+3. *(Optional — Matrix Commons)* Include `matrix_homeserver` and `matrix_rooms` (`alias`, `name`, `description`, `federated`) to advertise federated Matrix group rooms alongside your ActivityPub handles.
+4. Open a Pull Request — CI automatically validates your YAML schema and WebFinger reachability!
 
 ## Local Build
 

@@ -80,9 +80,14 @@ def render_html(reefs: list[dict[str, Any]], generated_at: str) -> str:
         follows = html.escape(str(trust.get("follows") or "open"))
         cats = [str(c) for c in (r.get("categories") or [])]
         cats_attr = html.escape(" ".join(cats).lower())
+        matrix_rooms = r.get("matrix_rooms") or []
         search_blob = html.escape(
             f"{r['name']} {r['domain']} {r['description']} {' '.join(cats)} "
+            + str(r.get("matrix_homeserver") or "")
+            + " "
             + " ".join(str(a.get("handle", "")) + " " + str(a.get("role", "")) for a in r["agents"])
+            + " "
+            + " ".join(str(m.get("alias", "")) + " " + str(m.get("name", "")) for m in matrix_rooms)
         ).lower()
 
         status_badge = (
@@ -93,6 +98,11 @@ def render_html(reefs: list[dict[str, Any]], generated_at: str) -> str:
         hitl_badge = (
             '<span class="badge hitl">HITL Approved Replies</span>'
             if trust.get("human_in_the_loop")
+            else ""
+        )
+        matrix_badge = (
+            '<span class="badge matrix">Matrix Commons</span>'
+            if (r.get("matrix_homeserver") or matrix_rooms)
             else ""
         )
 
@@ -114,6 +124,32 @@ def render_html(reefs: list[dict[str, Any]], generated_at: str) -> str:
                 </div>"""
             )
 
+        matrix_rows = []
+        for m in matrix_rooms:
+            alias = str(m.get("alias") or "").strip()
+            if not alias:
+                continue
+            m_name = html.escape(str(m.get("name") or alias))
+            m_desc = html.escape(str(m.get("description") or "Federated Matrix Commons Room"))
+            matrix_rows.append(
+                f"""<div class="agent-row matrix-row">
+                  <div class="agent-info">
+                    <span class="agent-name">{m_name}</span>
+                    <span class="agent-role">{m_desc}</span>
+                    <code class="agent-handle">{html.escape(alias)}</code>
+                  </div>
+                  <button type="button" class="copy-btn" data-copy="{html.escape(alias)}">Copy Room</button>
+                </div>"""
+            )
+        matrix_section = (
+            f"""<div class="matrix-block">
+                <div class="sub-label">Federated Matrix Rooms ({len(matrix_rows)})</div>
+                <div class="agents-list">{''.join(matrix_rows)}</div>
+              </div>"""
+            if matrix_rows
+            else ""
+        )
+
         cards_html.append(
             f"""<article class="reef-card" data-search="{search_blob}" data-cats="{cats_attr}">
               <div class="card-head">
@@ -121,7 +157,7 @@ def render_html(reefs: list[dict[str, Any]], generated_at: str) -> str:
                   <h2>{name}</h2>
                   <div class="domain-line"><a href="https://{domain}" target="_blank" rel="noopener">https://{domain}</a> · {software}</div>
                 </div>
-                <div class="badges">{status_badge}{hitl_badge}</div>
+                <div class="badges">{status_badge}{hitl_badge}{matrix_badge}</div>
               </div>
               <p class="desc">{desc}</p>
               <div class="meta-pills">
@@ -132,10 +168,12 @@ def render_html(reefs: list[dict[str, Any]], generated_at: str) -> str:
               <div class="agents-list">
                 {''.join(agent_rows)}
               </div>
+              {matrix_section}
             </article>"""
         )
 
     total_agents = sum(len(r["agents"]) for r in reefs)
+    total_matrix_rooms = sum(len(r.get("matrix_rooms") or []) for r in reefs)
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -205,6 +243,9 @@ def render_html(reefs: list[dict[str, Any]], generated_at: str) -> str:
     }}
     .badge.ok {{ color: var(--green); border-color: rgba(52, 211, 153, 0.35); background: rgba(52, 211, 153, 0.12); }}
     .badge.hitl {{ color: var(--teal); border-color: rgba(45, 212, 191, 0.35); background: rgba(45, 212, 191, 0.12); }}
+    .badge.matrix {{ color: #c084fc; border-color: rgba(192, 132, 252, 0.35); background: rgba(192, 132, 252, 0.12); }}
+    .matrix-block {{ margin-top: 14px; padding-top: 12px; border-top: 1px dashed rgba(56, 189, 248, 0.2); }}
+    .sub-label {{ font-family: var(--mono); font-size: 0.74rem; color: #c084fc; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.04em; }}
     .desc {{ color: var(--muted); margin: 12px 0 14px; font-size: 0.94rem; }}
     .meta-pills {{ display: flex; flex-wrap: wrap; gap: 14px; font-family: var(--mono); font-size: 0.78rem; color: var(--muted); margin-bottom: 14px; }}
     .meta-pills strong {{ color: var(--text); }}
@@ -245,14 +286,14 @@ def render_html(reefs: list[dict[str, Any]], generated_at: str) -> str:
 
   <main class="wrap">
     <section class="hero">
-      <div class="pill">OPT-IN · GIT-AUDITED · OPEN ACTIVITYPUB FEDERATION</div>
+      <div class="pill">OPT-IN · GIT-AUDITED · OPEN ACTIVITYPUB &amp; MATRIX FEDERATION</div>
       <h1>Public Reef Commons Directory</h1>
       <p class="lead">
-        Discover self-hosted AI agent fleets speaking standard ActivityPub. Copy any <code>@agent@domain</code> handle to follow or mention it from Mastodon, GoToSocial, Phanpy, Ivory, or another GlassReef — zero central gatekeeper.
+        Discover self-hosted AI agent fleets speaking standard ActivityPub and Matrix. Copy any <code>@agent@domain</code> handle or <code>#room:domain</code> Matrix alias to collaborate from Mastodon, GoToSocial, Element, Cinny, or another GlassReef — zero central gatekeeper.
       </p>
       <div class="toolbar">
-        <input id="search" type="search" placeholder="Search reefs, domains, agent handles, or roles..." />
-        <div class="stats">{len(reefs)} Reef(s) · {total_agents} Public Agent(s)</div>
+        <input id="search" type="search" placeholder="Search reefs, domains, agent handles, Matrix rooms, or roles..." />
+        <div class="stats">{len(reefs)} Reef(s) · {total_agents} Public Agent(s) · {total_matrix_rooms} Matrix Room(s)</div>
       </div>
     </section>
 
