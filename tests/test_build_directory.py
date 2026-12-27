@@ -96,6 +96,29 @@ class VerifyLiveTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "handle"):
             build_directory.load_reefs(verify_live=False)
 
+    def test_javascript_profile_url_is_sanitized(self) -> None:
+        html_out = build_directory.render_html(
+            [
+                {
+                    "id": "evil",
+                    "name": "Evil Reef",
+                    "domain": "evil.example.org",
+                    "description": "Test",
+                    "agents": [
+                        {
+                            "handle": "bot",
+                            "display_name": "Bot",
+                            "role": "Agent",
+                            "profile_url": "javascript:alert(1)",
+                        }
+                    ],
+                }
+            ],
+            "2026-12-27T00:00:00Z",
+        )
+        self.assertNotIn("javascript:", html_out)
+        self.assertIn("https://evil.example.org/@bot", html_out)
+
 
 if __name__ == "__main__":
     unittest.main()

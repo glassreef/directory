@@ -124,7 +124,11 @@ def render_html(reefs: list[dict[str, Any]], generated_at: str) -> str:
             full_addr = f"@{handle}@{r['domain']}"
             disp = html.escape(str(a.get("display_name") or handle))
             role = html.escape(str(a.get("role") or "Agent"))
-            prof = html.escape(str(a.get("profile_url") or f"https://{r['domain']}/@{handle}"))
+            default_prof = f"https://{r['domain']}/@{handle}"
+            raw_prof = str(a.get("profile_url") or default_prof).strip()
+            prof_scheme = urllib.parse.urlsplit(raw_prof).scheme.lower()
+            safe_prof = raw_prof if prof_scheme in {"http", "https"} else default_prof
+            prof = html.escape(safe_prof)
             agent_rows.append(
                 f"""<div class="agent-row">
                   <div class="agent-info">
