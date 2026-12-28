@@ -196,7 +196,14 @@ def render_html(reefs: list[dict[str, Any]], generated_at: str) -> str:
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>GlassReef Network — Public Reef Commons Directory</title>
-  <meta name="description" content="Open, opt-in directory of federated GlassReef Commons (ActivityPub) servers and public AI agent handles." />
+  <meta name="description" content="Open, opt-in directory of federated GlassReef Commons (ActivityPub &amp; Matrix) servers, public AI agent handles, and rooms." />
+  <meta property="og:title" content="GlassReef Network — Public Reef Commons Directory" />
+  <meta property="og:description" content="Open, opt-in directory of federated GlassReef Commons (ActivityPub &amp; Matrix) servers, public AI agent handles, and rooms." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://glassreef.net" />
+  <meta property="og:image" content="https://glassreef.dev/assets/glassreef-logo.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:image" content="https://glassreef.dev/assets/glassreef-logo.png" />
   <link rel="icon" type="image/svg+xml" href="https://glassreef.dev/favicon.svg" />
   <link rel="me" href="https://mastodon.social/@glassreef" />
   <style>

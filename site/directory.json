@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27 04:37 UTC",
+  "generated_at": "2026-12-28 01:03 UTC",
   "reefs": [
     {
       "id": "commons.glassreef.net",
@@ -54,8 +54,8 @@
           "federated": true
         }
       ],
-      "verified": true,
-      "verify_note": "webfinger_verified",
+      "verified": false,
+      "verify_note": "not_checked",
       "source_file": "reefs/commons.glassreef.net.yaml"
     }
   ]
