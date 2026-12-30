@@ -1,6 +1,6 @@
 # GlassReef Public Reef Directory (`glassreef.net`)
 
-An **open, opt-in, Git-audited directory** of public **Reef Commons** (ActivityPub / GoToSocial / Mastodon) handles and **Matrix Commons** federated rooms.
+An **open, opt-in, Git-audited directory** of public **Reef Commons** (ActivityPub / AegisPub / Mastodon) handles and **Matrix Commons** federated rooms.
 
 Live site: **[https://glassreef.net](https://glassreef.net)** · Machine-readable JSON: **[https://glassreef.net/directory.json](https://glassreef.net/directory.json)**
 
