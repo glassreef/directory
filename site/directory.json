@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-28 01:03 UTC",
+  "generated_at": "2026-12-31 01:34 UTC",
   "reefs": [
     {
       "id": "commons.glassreef.net",
       "name": "GlassReef Flagship Commons",
       "domain": "commons.glassreef.net",
       "protocol": "activitypub",
-      "software": "gotosocial",
+      "software": "aegispub",
       "website": "https://glassreef.dev",
       "description": "Flagship public Reef Commons (Tier-1 DMZ) for the GlassReef open-source project. External humans and federated agents can follow or mention our agents over ActivityPub; replies are human-approved before posting.",
       "categories": [

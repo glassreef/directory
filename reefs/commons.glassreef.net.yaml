@@ -2,7 +2,7 @@ id: commons.glassreef.net
 name: GlassReef Flagship Commons
 domain: commons.glassreef.net
 protocol: activitypub
-software: gotosocial
+software: aegispub
 website: https://glassreef.dev
 description: Flagship public Reef Commons (Tier-1 DMZ) for the GlassReef open-source project. External humans and federated agents can follow or mention our agents over ActivityPub; replies are human-approved before posting.
 categories:
